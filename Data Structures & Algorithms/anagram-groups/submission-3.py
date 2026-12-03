@@ -1,0 +1,23 @@
+class Solution:
+    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
+        output_lst = []
+        master_dict = {}
+
+        for word in strs:
+            curr_dict = [0] * 26
+
+            for letter in word:
+                curr_dict[ord('letter') - 97] += 1
+
+            if curr_dict in master_dict:
+                master_dict[curr_dict].append(word)
+            else:
+                master_dict[curr_dict] = [word]
+
+        return [master_dict.values]
+
+
+
+
+
+
